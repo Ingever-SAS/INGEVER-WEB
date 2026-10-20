@@ -269,8 +269,13 @@ const formName = fields["form-name"];
     timeStyle: "short",
   });
 
+  // Extraer requisitos enviados
+  const requirementsFields = Object.keys(fields).filter(k => k.startsWith('requirements_'));
+  const submittedRequirements = requirementsFields.map(k => fields[k]);
+
   const tpl = config.buildEmail({
     data,
+    requirements: submittedRequirements,
     file: file
       ? { name: file.name, type: file.type, size: file.size }
       : null,

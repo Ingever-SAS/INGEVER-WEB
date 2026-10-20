@@ -101,9 +101,9 @@ export const projects = [
       poster: "",
     },],
 
-    client: "Cyrgo",
+    client: "ENERGÍA SOLAR ESWINDOWS1",
 
-    location: "Malambo - Atlántico",
+    location: "Barranquilla - Atlántico",
 
     year: "2025",
 

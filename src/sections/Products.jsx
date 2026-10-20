@@ -114,7 +114,7 @@ function Products() {
         <SectionTitle subtitle="Catalogo" title="Soluciones de izaje por marca" />
 
         <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-7 text-[#0B1F4A]/70 sm:mt-6 sm:text-lg sm:leading-8">
-          Explora las líneas HYUNDAI, KITO, SWF, MIT y Tableros eléctricos. Cada catálogo reúne sus productos
+          Explora las líneas HYUNDAI, KITO, SWF y MIT. Cada catálogo reúne sus productos
           y fichas técnicas en una página dedicada.
         </p>
 

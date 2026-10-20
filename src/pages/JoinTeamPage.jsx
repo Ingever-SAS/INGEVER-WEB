@@ -4,7 +4,7 @@ import {
   submitToNetlifyForms,
   notifyNetlifyFunction,
 } from "../utils/netlifyForms";
-
+import { ROLE_REQUIREMENTS } from "../constants/roleRequirements";
 
 const fieldClassName =
   "w-full rounded-xl border border-[#0B1F4A]/15 bg-white px-4 py-3 text-sm text-[#0B1F4A] shadow-sm outline-none transition-all duration-300 placeholder:text-[#0B1F4A]/35 hover:border-[#15589D]/45 focus:border-[#F4B400] focus:ring-4 focus:ring-[#F4B400]/15 sm:px-5 sm:py-4 sm:text-base";
@@ -13,6 +13,7 @@ function JoinTeamPage() {
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
+  const [selectedArea, setSelectedArea] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -163,14 +164,20 @@ function JoinTeamPage() {
                 <label htmlFor="area" className="mb-2 block text-sm font-medium sm:text-base">
                   Área de interés
                 </label>
-                <select id="area" name="area" defaultValue="" className={fieldClassName}>
+                <select
+                  id="area"
+                  name="area"
+                  value={selectedArea}
+                  onChange={(e) => setSelectedArea(e.target.value)}
+                  className={fieldClassName}
+                >
                   <option value="">Selecciona un área</option>
                   {/* <option>Gerente General</option>
                   <option>Director General</option>
                   <option>Ingeniero De Operaciones</option>
                   <option>Asistente Administrativo</option>
                   <option>Auxiliar De talentos humanos</option> */}
-                  <option>Inspector SST</option> 
+                  <option>Inspector SST</option>
                   <option>Mecánico Industrial</option>
                   <option>Electricista Industrial</option>
                   <option>Electromecánico Industrial</option>
@@ -181,6 +188,30 @@ function JoinTeamPage() {
                   <option>Técnico Electrónico</option> */}
                   <option>Mantenimiento de automatismo industriales</option>
                 </select>
+
+                {selectedArea && ROLE_REQUIREMENTS[selectedArea] && (
+                  <div className="mt-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <label className="block text-sm font-medium text-[#0B1F4A] sm:text-base">
+                      Requisitos del cargo (Selecciona los que cumples):
+                    </label>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {ROLE_REQUIREMENTS[selectedArea].map((req, index) => (
+                        <label
+                          key={index}
+                          className="flex items-start gap-3 rounded-xl border border-[#0B1F4A]/10 bg-white p-3 text-sm text-[#0B1F4A] transition-all hover:border-[#F4B400]/40 cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            name={`requirements_${selectedArea}`}
+                            value={req}
+                            className="mt-1 h-4 w-4 rounded border-gray-300 text-[#F4B400] focus:ring-[#F4B400]"
+                          />
+                          <span className="leading-tight">{req}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div>
