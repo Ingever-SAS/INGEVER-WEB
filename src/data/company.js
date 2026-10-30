@@ -22,7 +22,7 @@ export const company = {
     standard: "ISO 9001:2015",
     issuer: "SGS System Certification",
     identifier: "CO22/00000052",
-    issuedAt: "5 de noviembre de 2025",
+    issuedAt: "5 de noviembre de 2025 hasta 25 septiembre de 2028",
   },
 
   socialUrls: {

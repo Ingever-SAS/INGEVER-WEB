@@ -1,6 +1,6 @@
 export const ROLE_REQUIREMENTS = {
   "Inspector SST": [
-    "Certificado de curso de 50 horas SST",
+    "Certificado de curso de 50/20 horas SST",
     "Licencia de Salud Ocupacional vigente",
     "Experiencia mínima de 1 año en SST",
     "Curso de Coordinador de Alturas",
@@ -25,6 +25,7 @@ export const ROLE_REQUIREMENTS = {
   ],
   "Electrónico Industrial": [
     "Técnico/Tecnólogo en Electrónica",
+    "Certificación CONTE o similar",
     "Experiencia en reparación de tarjetas electrónicas",
     "Manejo de osciloscopio y multímetro",
     "Conocimiento en instrumentación industrial",

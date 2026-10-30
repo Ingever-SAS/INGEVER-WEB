@@ -355,11 +355,8 @@ export const brands = [
       "Soluciones de control y automatización para puentes grúa y equipos de izaje.",
     description:
       "Soluciones de control y automatización para puentes grúa y equipos de izaje, diseñadas para ofrecer seguridad, confiabilidad y un alto desempeño industrial.",
-    image: "/images/marcas/fomotech/Alpha608B.jpg",
-    imageAlt: "Imagen temporal del CONTROL REMOTO Alpha-608B",
     catalogUrl: "https://ingeverasociados.com/",
     logoImages: [
-      { src: "/images/marcas/fomotech/Alpha608B.jpg", alt: "Imagen temporal del CONTROL REMOTO Alpha-608B" },
       { src: "/images/marcas/teleradio/PLdCAT3.jpg", alt: "Imagen temporal del CONTROL REMOTO PLd CAT3" },
     ],
     categories: [
