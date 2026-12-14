@@ -112,6 +112,11 @@ function formatFileSize(bytes) {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function formatDate(value) {
+  const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : value;
+}
+
 function row(label, value) {
   return `
     <tr>
@@ -268,7 +273,7 @@ function layout({ eyebrow, title, intro, body, replyTo }) {
                     </p>
                   </td>
                   <td align="right" valign="middle">
-                    <img src="${BRAND.logoOnLight}" alt="Ingever Asociados S.A.S." width="120" height="40" style="display:block;border:0;outline:none;text-decoration:none;background:transparent;filter:brightness(0) invert(1);" />
+                    <img src="${BRAND.logoOnDark}" alt="Ingever Asociados S.A.S." width="160" style="display:block;width:160px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;" />
                   </td>
                 </tr>
               </table>
@@ -419,6 +424,15 @@ export function postulacionEmailTemplate({ data, file, submittedAt, requirements
           : ""),
         row("Área de interés", escapeHtml(data.area)),
         row("Recibido", escapeHtml(submittedAt)),
+      ]),
+    ),
+    section(
+      "Datos de identificación",
+      dataTable([
+        row("Número de cédula", escapeHtml(data.cedula)),
+        row("Fecha de nacimiento", escapeHtml(formatDate(data.fecha_nacimiento))),
+        row("Fecha de expedición", escapeHtml(formatDate(data.fecha_expedicion))),
+        row("Lugar de expedición", escapeHtml(data.lugar_expedicion)),
       ]),
     ),
     requirementsSection,

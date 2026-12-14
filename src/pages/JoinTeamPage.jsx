@@ -160,6 +160,68 @@ function JoinTeamPage() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+                <div>
+                  <label htmlFor="postulante-cedula" className="mb-2 block text-sm font-medium sm:text-base">
+                    Número de cédula
+                  </label>
+                  <input
+                    id="postulante-cedula"
+                    name="cedula"
+                    type="text"
+                    inputMode="numeric"
+                    required
+                    placeholder="Ingresa tu número de cédula"
+                    autoComplete="off"
+                    className={fieldClassName}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="postulante-fecha-nacimiento" className="mb-2 block text-sm font-medium sm:text-base">
+                    Fecha de nacimiento
+                  </label>
+                  <input
+                    id="postulante-fecha-nacimiento"
+                    name="fecha_nacimiento"
+                    type="date"
+                    required
+                    autoComplete="bday"
+                    className={fieldClassName}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+                <div>
+                  <label htmlFor="postulante-fecha-expedicion" className="mb-2 block text-sm font-medium sm:text-base">
+                    Fecha de expedición de la cédula
+                  </label>
+                  <input
+                    id="postulante-fecha-expedicion"
+                    name="fecha_expedicion"
+                    type="date"
+                    required
+                    className={fieldClassName}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="postulante-lugar-expedicion" className="mb-2 block text-sm font-medium sm:text-base">
+                    Lugar de expedición de la cédula
+                  </label>
+                  <input
+                    id="postulante-lugar-expedicion"
+                    name="lugar_expedicion"
+                    type="text"
+                    required
+                    placeholder="Ciudad y departamento"
+                    autoComplete="off"
+                    className={fieldClassName}
+                  />
+                </div>
+              </div>
+
               <div>
                 <label htmlFor="area" className="mb-2 block text-sm font-medium sm:text-base">
                   Área de interés

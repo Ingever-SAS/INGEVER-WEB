@@ -53,8 +53,18 @@ const FORM_CONFIG = {
       "cargo",
       "correo",
       "telefono",
+      "cedula",
+      "fecha_nacimiento",
+      "fecha_expedicion",
+      "lugar_expedicion",
       "area",
       "presentacion",
+    ],
+    requiredFields: [
+      "cedula",
+      "fecha_nacimiento",
+      "fecha_expedicion",
+      "lugar_expedicion",
     ],
   },
 };
@@ -253,6 +263,15 @@ const formName = fields["form-name"];
     return jsonResponse(400, {
       ok: false,
       error: "Faltan datos obligatorios.",
+    });
+  }
+  if (
+    config.requiredFields &&
+    config.requiredFields.some((key) => !String(data[key] || "").trim())
+  ) {
+    return jsonResponse(400, {
+      ok: false,
+      error: "Completa todos los datos de identificación obligatorios.",
     });
   }
   if (file && file.fieldName !== config.fileField) {
