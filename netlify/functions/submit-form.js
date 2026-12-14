@@ -84,6 +84,44 @@ function getEnv(name) {
   return value && String(value).trim() !== "" ? String(value).trim() : null;
 }
 
+function getTodayInBogota() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(
+    parts.filter(({ type }) => type !== "literal").map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function getLatestEligibleBirthDate(today) {
+  const [year, month, day] = today.split("-").map(Number);
+  const eligibleYear = year - 18;
+  const lastDayOfMonth = new Date(Date.UTC(eligibleYear, month, 0)).getUTCDate();
+  const eligibleDay = String(Math.min(day, lastDayOfMonth)).padStart(2, "0");
+
+  return `${eligibleYear}-${String(month).padStart(2, "0")}-${eligibleDay}`;
+}
+
+function hasValidBirthDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+
+  const parsedDate = new Date(`${value}T00:00:00.000Z`);
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== value
+  ) {
+    return false;
+  }
+
+  const today = getTodayInBogota();
+  return value <= today && value <= getLatestEligibleBirthDate(today);
+}
+
 function parseMultipartAll(event) {
   // Parsea todos los campos (texto + archivo) del body multipart y devuelve
   // { fields: { nombre: "..." }, file: { name, type, size } }.
@@ -272,6 +310,16 @@ const formName = fields["form-name"];
     return jsonResponse(400, {
       ok: false,
       error: "Completa todos los datos de identificación obligatorios.",
+    });
+  }
+  if (
+    formName === "postulacion-laboral" &&
+    !hasValidBirthDate(data.fecha_nacimiento)
+  ) {
+    return jsonResponse(400, {
+      ok: false,
+      error:
+        "La fecha de nacimiento debe ser válida y corresponder a una persona de 18 años o más.",
     });
   }
   if (file && file.fieldName !== config.fileField) {

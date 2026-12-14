@@ -9,11 +9,35 @@ import { ROLE_REQUIREMENTS } from "../constants/roleRequirements";
 const fieldClassName =
   "w-full rounded-xl border border-[#0B1F4A]/15 bg-white px-4 py-3 text-sm text-[#0B1F4A] shadow-sm outline-none transition-all duration-300 placeholder:text-[#0B1F4A]/35 hover:border-[#15589D]/45 focus:border-[#F4B400] focus:ring-4 focus:ring-[#F4B400]/15 sm:px-5 sm:py-4 sm:text-base";
 
+function getTodayInBogota() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(
+    parts.filter(({ type }) => type !== "literal").map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function getLatestEligibleBirthDate(today) {
+  const [year, month, day] = today.split("-").map(Number);
+  const eligibleYear = year - 18;
+  const lastDayOfMonth = new Date(Date.UTC(eligibleYear, month, 0)).getUTCDate();
+  const eligibleDay = String(Math.min(day, lastDayOfMonth)).padStart(2, "0");
+
+  return `${eligibleYear}-${String(month).padStart(2, "0")}-${eligibleDay}`;
+}
+
 function JoinTeamPage() {
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [selectedArea, setSelectedArea] = useState("");
+  const latestEligibleBirthDate = getLatestEligibleBirthDate(getTodayInBogota());
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -185,10 +209,14 @@ function JoinTeamPage() {
                     id="postulante-fecha-nacimiento"
                     name="fecha_nacimiento"
                     type="date"
+                    max={latestEligibleBirthDate}
                     required
                     autoComplete="bday"
                     className={fieldClassName}
                   />
+                  <p className="mt-2 text-sm text-[#0B1F4A]/60">
+                    Debes tener 18 años cumplidos.
+                  </p>
                 </div>
               </div>
 
